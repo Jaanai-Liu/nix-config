@@ -18,7 +18,6 @@
     ./hardware-configuration.nix
     ./disk-config.nix
     ./preservation.nix
-    ./roc-audio.nix
   ];
   modules.secrets.desktop.enable = true;
   # modules.desktop.gaming.enable = true;
@@ -40,6 +39,12 @@
   boot.initrd.kernelModules = [ "amdgpu" ];
   services.xserver.videoDrivers = [ "amdgpu" ];
   hardware.graphics.enable = true;
+
+  services.usbmuxd.enable = true;
+  environment.systemPackages = with pkgs; [
+    libimobiledevice
+    ifuse
+  ];
 
   # networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
 

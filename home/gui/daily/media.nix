@@ -46,6 +46,8 @@
 
     # kuake-cli
     nur.repos.xddxdd.kuake-cli
+
+    iloader
   ];
 
   # config kuake cookie
